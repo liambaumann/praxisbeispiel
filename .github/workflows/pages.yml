@@ -32,6 +32,13 @@ jobs:
           cache-dependency-path: site/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      # Only the public files go online (no node_modules, package.json, input.css …).
+      - name: Collect site files in dist/
+        run: |
+          rm -rf dist
+          mkdir dist
+          cp *.html output.css dist/
+          cp -r fonts media dist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/dist
