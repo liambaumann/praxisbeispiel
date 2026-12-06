@@ -49,9 +49,14 @@
   .nav-link[aria-current="page"] { @apply bg-yellow-300 underline decoration-2; }
 
   .button {
-    @apply block border-2 border-black bg-white px-4 py-2 font-semibold shadow-[3px_3px_0_0] shadow-black hover:underline decoration-2 hover:bg-yellow-300;
+    @apply block cursor-pointer border-2 border-black bg-white px-4 py-2 font-semibold shadow-[3px_3px_0_0] shadow-black hover:underline decoration-2 hover:bg-yellow-300;
   }
 
-  .footer-link { @apply underline underline-offset-4 hover:text-yellow-300; }
+  /* Formularfelder: schwarzer Rand = 21:1 Kontrast zum Hintergrund (WCAG 1.4.11) */
+  .field {
+    @apply block w-full border-2 border-black bg-white px-3 py-2 shadow-[3px_3px_0_0] shadow-black;
+  }
+
+  .footer-link { @apply cursor-pointer underline underline-offset-4 hover:text-yellow-300; }
   .footer-link[aria-current="page"] { @apply text-yellow-300 no-underline; }
 }

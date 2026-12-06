@@ -12,17 +12,18 @@
   <!-- ===== /FRONTMATTER ===== -->
 
   <link rel="stylesheet" href="output.css">
+  <link rel="icon" href="media/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 </head>
 
-<body class="flex min-h-dvh flex-col">
+<body class="flex min-h-dvh flex-col font-bricolage">
   <!-- Skip Link -->
   <a href="#main" class="skip-link">Zum Inhalt springen</a>
 
   <header class="border-b-2 border-black bg-white">
     <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 p-4">
-      <a href="index.html" class="flex items-center gap-2 text-xl font-bold">
-        <span aria-hidden="true"
-          class="size-10 border-2 border-black bg-yellow-300 shadow-[3px_3px_0_0] shadow-black"></span>
+      <a href="index.html" class="flex items-center gap-2 text-3xl font-black">
+        <img src="media/sortalux-bildmarke-gelb.svg" alt="" width="40" height="40" class="size-12">
         SortaLux
       </a>
       <nav aria-label="Hauptnavigation">
@@ -40,10 +41,52 @@
     <!-- ===== /TEMPLATE HEAD ===== -->
 
     <!-- ===== INHALT ===== -->
-    <h1>Produkt</h1>
-    <p>Inhalt folgt.</p>
-    <audio id="jingle" src="media/sortalux-klangmarke.wav" preload="auto"></audio>
-    <button class="button" type="button" onclick="document.getElementById('jingle').play()">Jetzt kaufen</button>
+    <h1>SortaLux</h1>
+    <p>SortaLux sortiert unscharfe und falsch belichtete Fotos automatisch aus, gruppiert Bildserien und zeigt die
+      besten Bilder in einer Galerie.</p>
+
+    <h2>Preise</h2>
+    <!-- Liste: Screenreader sagen die Anzahl der Angebote an -->
+    <ul class="grid max-w-none gap-6 md:grid-cols-2">
+      <li class="flex flex-col border-2 border-black bg-white p-6 shadow-[3px_3px_0_0] shadow-black">
+        <h3 class="mt-0">Free</h3>
+        <p class="text-4xl font-black">0 €</p>
+        <ul class="list-disc pl-6">
+          <li>Aussortieren unscharfer und falsch belichteter Bilder</li>
+          <li>Eine Galerie</li>
+        </ul>
+      </li>
+
+      <li class="flex flex-col border-2 border-black bg-yellow-300 p-6 shadow-[3px_3px_0_0] shadow-black">
+        <h3 class="mt-0">Pro</h3>
+        <p class="text-4xl font-black">79 € <span class="text-base font-semibold">einmalig, inkl. USt.</span></p>
+        <ul class="list-disc pl-6">
+          <li>Alle Funktionen</li>
+          <li>Unbegrenzte Galerien</li>
+          <li>Bildergruppen</li>
+          <li>Tags</li>
+          <li>Updates und Support für die gekaufte Version</li>
+        </ul>
+
+        <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
+          <!-- Demo: Klangmarke abspielen (1,4 s, unter 3 s laut WCAG 1.4.2) und Bestätigung unten einfügen -->
+          <button type="button" class="button"
+            onclick="document.getElementById('klangmarke').play(); document.getElementById('danke').textContent = 'Danke für Ihren Kauf! Hinweis: Dies ist eine Demo, es wurde nichts gekauft und nichts bezahlt.'">
+            Jetzt kaufen
+          </button>
+          <ul class="m-0 flex flex-wrap gap-x-4 gap-y-1">
+            <li><a href="lizenz.html">Lizenz</a></li>
+            <li><a href="datenschutz.html">Datenschutz</a></li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+
+    <!-- role="status": Screenreader lesen den Text vor, sobald er hier eingefügt wird.
+         Das Element muss dafür schon beim Laden da sein (leer). -->
+    <p id="danke" role="status" class="mt-6 font-semibold"></p>
+    <!-- Ohne controls unsichtbar, wird nur über den Kaufen-Button abgespielt -->
+    <audio id="klangmarke" src="media/sortalux-klangmarke.wav" preload="auto"></audio>
     <!-- ===== /INHALT ===== -->
 
     <!-- ==== TEMPLATE FOOTER ==== -->

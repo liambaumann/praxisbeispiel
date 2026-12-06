@@ -1,6 +1,7 @@
 <!-- ===== TEMPLATE HEAD ===== -->
 <!doctype html>
 <html lang="de">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,20 +12,23 @@
   <!-- ===== /FRONTMATTER ===== -->
 
   <link rel="stylesheet" href="output.css">
+  <link rel="icon" href="media/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 </head>
-<body class="flex min-h-dvh flex-col">
+
+<body class="flex min-h-dvh flex-col font-bricolage">
   <!-- Skip Link -->
   <a href="#main" class="skip-link">Zum Inhalt springen</a>
 
   <header class="border-b-2 border-black bg-white">
     <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 p-4">
-      <a href="index.html" class="flex items-center gap-2 text-xl font-bold">
-        <span aria-hidden="true" class="size-10 border-2 border-black bg-yellow-300 shadow-[3px_3px_0_0] shadow-black"></span>
+      <a href="index.html" class="flex items-center gap-2 text-3xl font-black">
+        <img src="media/sortalux-bildmarke-gelb.svg" alt="" width="40" height="40" class="size-12">
         SortaLux
       </a>
       <nav aria-label="Hauptnavigation">
         <ul class="flex flex-wrap gap-3">
-           <!-- ARIA CURRENT JEWEILS IM AKTUELLEN <li><a... ANPASSEN (Seite bekommt: aria-current="page") -->
+          <!-- ARIA CURRENT JEWEILS IM AKTUELLEN <li><a... ANPASSEN (Seite bekommt: aria-current="page") -->
           <li><a class="nav-link" href="produkt.html">Produkt</a></li>
           <li><a class="nav-link" href="about.html">Über uns</a></li>
           <li><a class="nav-link" href="kontakt.html" aria-current="page">Kontakt</a></li>
@@ -34,14 +38,62 @@
   </header>
 
   <main id="main" class="mx-auto w-full max-w-5xl flex-1 px-4 py-10">
-<!-- ===== /TEMPLATE HEAD ===== -->
+    <!-- ===== /TEMPLATE HEAD ===== -->
 
     <!-- ===== INHALT ===== -->
     <h1>Kontakt</h1>
-    <p>Inhalt folgt.</p>
+
+    <div class="grid gap-10 md:grid-cols-[1fr_2fr]">
+      <section aria-labelledby="kontakt-direkt">
+        <h2 id="kontakt-direkt" class="mt-0">So erreichen Sie uns</h2>
+        <!-- Adresse wie in impressum.html -->
+        <address class="not-italic">
+          <p>SortaLux Software FlexCo<br>
+            Musterstraße 1<br>
+            1210 Wien, Österreich</p>
+          <p>E-Mail: <a href="mailto:kontakt@sortalux.beispiel">kontakt@sortalux.beispiel</a></p>
+        </address>
+      </section>
+
+      <section aria-labelledby="kontakt-formular">
+        <h2 id="kontakt-formular" class="mt-0">Nachricht schreiben</h2>
+        <p>Felder mit <span aria-hidden="true">*</span> „Pflichtfeld“ müssen ausgefüllt werden.</p>
+
+        <!-- required: Der Browser prüft die Pflichtfelder und zeigt die Fehlermeldung als Text an. nicht wirklich senden (Demo). -->
+        <form class="max-w-prose space-y-6"
+          onsubmit="event.preventDefault(); this.reset(); document.getElementById('danke').textContent = 'Danke für Ihre Nachricht! (Demo: Es wurde nichts gesendet.)'">
+          <div>
+            <label for="name" class="mb-1 block font-semibold">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" class="field">
+          </div>
+
+          <div>
+            <label for="email" class="mb-1 block font-semibold">
+              E-Mail <span aria-hidden="true">*</span> <span class="font-normal">(Pflichtfeld)</span>
+            </label>
+            <input id="email" name="email" type="email" autocomplete="email" required class="field">
+          </div>
+
+          <div>
+            <label for="nachricht" class="mb-1 block font-semibold">
+              Nachricht <span aria-hidden="true">*</span> <span class="font-normal">(Pflichtfeld)</span>
+            </label>
+            <textarea id="nachricht" name="nachricht" rows="6" required class="field"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <button type="submit" class="button">Nachricht senden</button>
+            <p class="m-0">Wie wir Ihre Angaben verarbeiten, steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+          </div>
+        </form>
+
+        <!-- role="status": Screenreader lesen den Text vor, wenn er da ist. anfangs leer. -->
+        <p id="danke" role="status" class="mt-6 font-semibold"></p>
+      </section>
+    </div>
     <!-- ===== /INHALT ===== -->
 
-<!-- ==== TEMPLATE FOOTER ==== -->
+    <!-- ==== TEMPLATE FOOTER ==== -->
   </main>
 
   <footer class="on-dark border-t-2 border-black bg-black text-yellow-50">
@@ -58,5 +110,6 @@
     </div>
   </footer>
 </body>
+
 </html>
 <!-- ==== /TEMPLATE FOOTER ==== -->
