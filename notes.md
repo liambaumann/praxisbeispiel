@@ -14,6 +14,10 @@
 - Für "SortaLux" wurden in der EU keine identischen oder ähnlichen Marken in den Klassen 9 und 42 gefunden. Eine Recherche (GitHub, Microsoft Store, Web) ergab keine Software, die den Namen ohne Markenschutz verwendet.
   - Ursprünglich war der Name "Sieva" geplant. Da ähnliche Marken (SIEV, SIEVO) in den Klassen 9 und 42 eingetragen sind und mögliche Verwechslungsgefahr bestünde, wurde der Name verworfen.
 
+# Barrierefreiheit
+- Semantisches HTML
+  - 
+
 # Technologies:
 - node / npm / pnpm
 - tailwindcss
