@@ -1,6 +1,7 @@
 <!-- ===== TEMPLATE HEAD ===== -->
 <!doctype html>
 <html lang="de">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,6 +13,7 @@
 
   <link rel="stylesheet" href="output.css">
 </head>
+
 <body class="flex min-h-dvh flex-col font-bricolage">
   <!-- Skip Link -->
   <a href="#main" class="skip-link">Zum Inhalt springen</a>
@@ -19,12 +21,12 @@
   <header class="border-b-2 border-black bg-white">
     <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 p-4">
       <a href="index.html" aria-current="page" class="flex items-center gap-2 text-3xl font-bold">
-        <img src="img/sortalux-bildmarke-gelb.svg" alt="" width="40" height="40" class="size-12">
+        <img src="media/sortalux-bildmarke-gelb.svg" alt="" width="40" height="40" class="size-12">
         SortaLux
       </a>
       <nav aria-label="Hauptnavigation">
         <ul class="flex flex-wrap gap-3">
-           <!-- ARIA CURRENT JEWEILS IM AKTUELLEN <li><a... ANPASSEN (Seite bekommt: aria-current="page") -->
+          <!-- ARIA CURRENT JEWEILS IM AKTUELLEN <li><a... ANPASSEN (Seite bekommt: aria-current="page") -->
           <li><a class="nav-link" href="produkt.html">Produkt</a></li>
           <li><a class="nav-link" href="about.html">Über uns</a></li>
           <li><a class="nav-link" href="kontakt.html">Kontakt</a></li>
@@ -34,16 +36,124 @@
   </header>
 
   <main id="main" class="mx-auto w-full max-w-5xl flex-1 px-4 py-10">
-<!-- ===== /TEMPLATE HEAD ===== -->
+    <!-- ===== /TEMPLATE HEAD ===== -->
 
     <!-- ===== INHALT ===== -->
     <h1>Gute Bilder, kein langes Suchen</h1>
-    <p>SortaLux sortiert automatisiert unscharfe und falsch belichtete Fotos aus, gruppiert Bildserien und zeigt die besten Bilder in einer Galerie.</p>
+    <p>SortaLux sortiert automatisiert unscharfe und falsch belichtete Fotos aus, gruppiert Bildserien und zeigt die
+      besten Bilder in einer Galerie.</p>
     <p><a href="produkt.html">SortaLux holen</a></p>
-    <img src="./img/bailando.jpg" alt="Bailando Bird">
+    <figure class="mx-auto max-w-5xl">
+      <div class="flex flex-col items-center gap-6 md:flex-row">
+
+        <!-- Vorher: 9 unsortierte Fotos -->
+        <div
+          class="grid w-full grid-cols-3 gap-x-3 gap-y-2 md:w-2/5 [&>div]:flex [&>div]:aspect-square [&>div]:items-center [&>div]:justify-center [&_img]:max-h-full [&_img]:max-w-full [&_img]:border-2 [&_img]:border-black [&_img]:shadow-[3px_3px_0_0] [&_img]:shadow-black">
+          <div><img src="media/bailando-2.png" alt=""></div>
+          <div><img src="media/bailando-ue.png" alt="" class="rotate-2"></div>
+          <div><img src="media/bailando-un.png" alt=""></div>
+          <div><img src="media/bailando-3.png" alt="" class="rotate-3"></div>
+          <div><img src="media/bailando-blur.png" alt=""></div>
+          <div><img src="media/bird_nature_animal_bird_0.jpg" alt="" class="rotate-357"></div>
+          <div><img src="media/bird_nature_animal_bird_3.jpg" class="brightness-200 rotate-2" alt=""></div>
+          <div><img src="media/bird_nature_animal_bird_1.jpg" alt="" class="rotate-1"></div>
+          <div><img src="media/bird_nature_animal_bird_2.jpg" alt="" class="brightness-80"></div>
+        </div>
+
+        <span aria-hidden="true" class="rotate-90 text-5xl font-bold md:rotate-0">→</span>
+
+        <!-- Nachher: 2 Gruppen -->
+        <div class="grid w-full flex-1 gap-4 sm:grid-cols-[1fr_calc((100%_+_28px)/3)]">
+          <div class="border-2 border-black bg-white p-3 shadow-[3px_3px_0_0] shadow-black">
+            <p class="mb-2 font-bold">Schwarzkopfmeise </p>
+            <!-- Label über dem Bild, damit das beste Bild ganz sichtbar bleibt -->
+            <span
+              class="block border-2 border-b-0 border-black bg-yellow-300 px-2 py-0.5 text-center text-xs font-bold text-black"><span
+                aria-hidden="true">★</span> Am Besten</span>
+            <img src="media/bailando.jpg" alt="" class="w-full border-2 border-black bg-yellow-300 p-1">
+            <!-- Rahmen am Wrapper, damit Label und Bild bündig im selben Rahmen sitzen -->
+            <div
+              class="mt-3 grid grid-cols-3 gap-2 [&>div]:relative [&>div]:overflow-hidden [&>div]:border-2 [&>div]:border-black [&_img]:aspect-[3/2] [&_img]:w-full [&_img]:object-cover">
+              <div>
+                <img src="media/bailando.jpg" alt="">
+              </div>
+              <div>
+                <img src="media/bailando.jpg" alt="" class="blur-[2px] opacity-40">
+                <span
+                  class="absolute inset-x-0 bottom-0 border-t-2 border-black bg-red-700 text-center text-xs font-bold text-white"
+                  aria-hidden="true">✕</span>
+              </div>
+              <div>
+                <img src="media/bailando.jpg" alt="" class="brightness-150 opacity-40">
+                <span
+                  class="absolute inset-x-0 bottom-0 border-t-2 border-black bg-red-700 text-center text-xs font-bold text-white"
+                  aria-hidden="true">✕</span>
+              </div>
+            </div>
+          </div>
+          <div class="border-2 border-black bg-white p-3 shadow-[3px_3px_0_0] shadow-black">
+            <p class="mb-2 font-bold">Adler</p>
+            <span
+              class="block border-2 border-b-0 border-black bg-yellow-300 px-2 py-0.5 text-center text-xs font-bold text-black"><span
+                aria-hidden="true">★</span> Am Besten</span>
+            <img src="media/bird_nature_animal_bird_0.jpg" alt="" class="w-full border-2 border-black bg-yellow-300 p-1">
+            <div
+              class="mt-3 grid grid-cols-3 gap-2 [&>div]:relative [&>div]:overflow-hidden [&>div]:border-2 [&>div]:border-black [&_img]:w-full">
+              <div>
+                <img src="media/bird_nature_animal_bird_1.jpg" alt="">
+              </div>
+              <div>
+                <img src="media/bird_nature_animal_bird_2.jpg" alt="" class="blur-[2px] opacity-40">
+                <span
+                  class="absolute inset-x-0 bottom-0 border-t-2 border-black bg-red-700 text-center text-xs font-bold text-white"
+                  aria-hidden="true">✕</span>
+              </div>
+              <div>
+                <img src="media/bird_nature_animal_bird_3.jpg" alt="" class="brightness-50 opacity-40">
+                <span
+                  class="absolute inset-x-0 bottom-0 border-t-2 border-black bg-red-700 text-center text-xs font-bold text-white"
+                  aria-hidden="true">✕</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Nur für Screenreader: caption -->
+      <figcaption class="sr-only">
+        SortaLux sortiert 9 unsortierte Fotos in 2 Gruppen, in jeder Gruppe wird das beste Bild groß dargestellt,
+        darunter befinden sich
+        in kleinerer Form die anderen, und mit einem Kreuz zum Löschen die Löschkandidaten.
+      </figcaption>
+    </figure>
+
+    <!-- h2: pro Seite nur eine h1 -->
+    <h2 class="mt-16">Ein Foto aufzunehmen, dauert meist nur ein paar Millisekunden</h2>
+
+    <p>Zusammensuchen, aussortieren und auswählen aber viel länger!</p>
+    <!-- Weiße Karte wie bei den Gruppen: auf dem dunklen Video wären schwarzer Rand und Schatten unsichtbar -->
+    <figure class="border-2 border-black bg-white px-2 pt-2 shadow-[3px_3px_0_0] shadow-black">
+      <video controls preload="metadata"
+        class="block aspect-video w-full border-2 border-black bg-black accent-yellow-300">
+        <source src="media/Digital_single-lens_reflex_camera_(DSLR)_shutter_in_slow_motion.webm" type="video/webm">
+        Ihr Browser unterstützt dieses Video-Element leider nicht.
+      </video>
+      <figcaption>
+        <p class="sr-only">
+          Nahaufnahme einer digitalen Spiegelreflexkamera ohne Objektiv: Der Spiegel klappt hoch, der Verschluss öffnet
+          sich, Licht fällt auf den Sensor, dann schließt sich alles wieder.
+          Einmal in voller Geschwindigkeit, einmal langsamer und einmal in Zeitlupe.
+        </p>
+        <p>
+            <a href="https://commons.wikimedia.org/wiki/File:Digital_single-lens_reflex_camera_(DSLR)_shutter_in_slow_motion.webm">
+            Video </a>
+          von <a href="https://commons.wikimedia.org/wiki/User:WClarke">WClarke</a>,
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>
+        </p>
+      </figcaption>
+    </figure>
     <!-- ===== /INHALT ===== -->
 
-<!-- ==== TEMPLATE FOOTER ==== -->
+    <!-- ==== TEMPLATE FOOTER ==== -->
   </main>
 
   <footer class="on-dark border-t-2 border-black bg-black text-yellow-50">
@@ -60,5 +170,6 @@
     </div>
   </footer>
 </body>
+
 </html>
 <!-- ==== /TEMPLATE FOOTER ==== -->
